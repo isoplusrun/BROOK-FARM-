@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Registrasi Event Lari</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+overflow-x:hidden;
+color:white;
+}
+
+.container{
+width:100%;
+max-width:850px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,0.2);
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+animation:fadeIn 1s ease;
+}
+
+.page{
+display:none;
+padding:30px;
+animation:slide .5s ease;
+}
+
+.page.active{
+display:block;
+}
+
+@keyframes slide{
+from{
+opacity:0;
+transform:translateX(40px);
+}
+to{
+opacity:1;
+transform:translateX(0px);
+}
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:scale(.95);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+.banner{
+width:100%;
+border-radius:20px;
+margin-bottom:25px;
+box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+h1,h2{
+margin-bottom:20px;
+text-align:center;
+}
+
+.form-group{
+margin-bottom:18px;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+font-weight:500;
+}
+
+input,select,textarea{
+width:100%;
+padding:14px;
+border:none;
+outline:none;
+border-radius:14px;
+background:rgba(255,255,255,0.12);
+color:white;
+font-size:15px;
+transition:.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+background:rgba(255,255,255,0.18);
+transform:scale(1.01);
+}
+
+input::placeholder,
+textarea::placeholder{
+color:#ddd;
+}
+
+.radio-group{
+display:flex;
+gap:20px;
+margin-top:10px;
+}
+
+.radio-group label{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.buttons{
+display:flex;
+justify-content:space-between;
+margin-top:30px;
+gap:15px;
+}
+
+button{
+flex:1;
+padding:15px;
+border:none;
+border-radius:14px;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn-prev{
+background:#64748b;
+color:white;
+}
+
+.btn-next{
+background:linear-gradient(45deg,#22c55e,#16a34a);
+color:white;
+}
+
+button:disabled{
+opacity:.4;
+cursor:not-allowed;
+}
+
+button:hover:not(:disabled){
+transform:translateY(-3px);
+}
+
+.timer{
+position:fixed;
+top:20px;
+right:20px;
+background:#ef4444;
+padding:12px 18px;
+border-radius:14px;
+font-weight:700;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+z-index:999;
+}
+
+.qris-box{
+border:2px dashed white;
+padding:20px;
+border-radius:20px;
+text-align:center;
+margin-top:20px;
+background:rgba(255,255,255,0.08);
+}
+
+.qris-box img{
+width:250px;
+max-width:100%;
+border-radius:14px;
+margin-bottom:15px;
+}
+
+.checkbox{
+display:flex;
+align-items:flex-start;
+gap:10px;
+margin-top:20px;
+}
+
+.success-card{
+background:rgba(255,255,255,0.1);
+padding:20px;
+border-radius:20px;
+margin-top:20px;
+line-height:2;
+}
+
+.failed{
+text-align:center;
+padding:60px 20px;
+}
+
+.failed h1{
+font-size:40px;
+color:#ef4444;
+margin-bottom:20px;
+}
+
+.home-btn{
+margin-top:25px;
+background:#3b82f6;
+color:white;
+width:100%;
+}
+
+.sizechart{
+width:100%;
+margin-top:10px;
+border-radius:20px;
+}
+
+.fade-up{
+animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0px);
+}
+}
+
+</style>
+</head>
+<body>
+
+<div class="timer" id="timer">
+10:00
+</div>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div class="page active fade-up" id="page1">
+
+<img src="banner.png" class="banner">
+
+<h1>FORM PENDAFTARAN EVENT LARI</h1>
+
+<div class="form-group">
+<label>Nama Lengkap</label>
+<input type="text" id="nama">
+</div>
+
+<div class="form-group">
+<label>Jenis Kelamin</label>
+<div class="radio-group">
+<label><input type="radio" name="jk" value="Laki-laki"> Laki-laki</label>
+<label><input type="radio" name="jk" value="Perempuan"> Perempuan</label>
+</div>
+</div>
+
+<div class="form-group">
+<label>Tempat Lahir</label>
+<input type="text" id="tempat">
+</div>
+
+<div class="form-group">
+<label>Tanggal Lahir</label>
+<input type="date" id="tanggal">
+</div>
+
+<div class="form-group">
+<label>Umur</label>
+<input type="number" id="umur">
+</div>
+
+<div class="form-group">
+<label>Nomor WhatsApp</label>
+<input type="number" id="wa">
+</div>
+
+<div class="form-group">
+<label>Email Aktif</label>
+<input type="email" id="email">
+</div>
+
+<div class="form-group">
+<label>Alamat Lengkap</label>
+<textarea id="alamat"></textarea>
+</div>
+
+<div class="form-group">
+<label>Kota / Provinsi</label>
+<input type="text" id="kota">
+</div>
+
+<div class="form-group">
+<label>Upload KTP / Kartu Pelajar</label>
+<input type="file" id="ktp">
+</div>
+
+<div class="buttons">
+<button class="btn-prev" disabled>Kembali</button>
+<button class="btn-next" id="next1" disabled>Selanjutnya</button>
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+<div class="page fade-up" id="page2">
+
+<h2>CATEGORY LARI</h2>
+
+<div class="form-group">
+<label>Pilih Category</label>
+<select id="category">
+<option value="">-- Pilih Category --</option>
+<option>5K</option>
+<option>10K</option>
+<option>Half Marathon</option>
+<option>Marathon</option>
+</select>
+</div>
+
+<img src="SIZE CHART.png" class="sizechart">
+
+<div class="form-group">
+<label>Size Jersey</label>
+<select id="size">
+<option value="">-- Pilih Size --</option>
+<option>XS</option>
+<option>S</option>
+<option>M</option>
+<option>L</option>
+<option>XL</option>
+<option>XXL</option>
+<option>XXXL</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Pernah Mengikuti Event Lari Sebelumnya?</label>
+<select id="event">
+<option value="">Opsional</option>
+<option>Pernah</option>
+<option>Tidak Pernah</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Nama Komunitas Lari</label>
+<input type="text" placeholder="Opsional" id="komunitas">
+</div>
+
+<div class="buttons">
+<button class="btn-prev" onclick="prevPage(1)">Kembali</button>
+<button class="btn-next" id="next2" disabled>Selanjutnya</button>
+</div>
+
+</div>
+
+<!-- PAGE 3 -->
+<div class="page fade-up" id="page3">
+
+<img src="Fee.png" class="banner">
+
+<h2>PEMBAYARAN</h2>
+
+<div class="qris-box">
+<img src="qris-pembayaran.png">
+
+<p>
+Silahkan SCAN Untuk Melakukan Pembayaran Biaya Registrasi Pendaftaran
+<br><br>
+(Masukkan Nominal Sesuai Category Yang Dipilih)
+</p>
+</div>
+
+<div class="form-group" style="margin-top:20px;">
+<label>Upload Bukti Pembayaran</label>
+<input type="file" id="bukti">
+</div>
+
+<div class="checkbox">
+<input type="checkbox" id="setuju">
+<label>
+Saya menyatakan bahwa seluruh data yang saya isi benar dan saya siap mengikuti seluruh aturan event.
+</label>
+</div>
+
+<div class="buttons">
+<button class="btn-prev" onclick="prevPage(2)">Kembali</button>
+<button class="btn-next" id="daftarBtn" disabled>DAFTAR</button>
+</div>
+
+</div>
+
+<!-- PAGE 4 -->
+<div class="page fade-up" id="page4">
+
+<h1>TERIMA KASIH TELAH MELAKUKAN REGISTRASI</h1>
+
+<p style="text-align:center;margin-top:15px;">
+Formulir pendaftaran anda sedang dalam proses,
+silahkan tunggu E-MAIL konfirmasi.
+</p>
+
+<div class="success-card" id="summary">
+</div>
+
+<button class="home-btn" onclick="goHome()">BERANDA</button>
+
+</div>
+
+<!-- FAILED -->
+<div class="page failed" id="failedPage">
+
+<h1>REGISTRASI FAILED</h1>
+
+<p>
+Waktu pengisian formulir telah melebihi 10 menit.
+Silahkan ulangi registrasi kembali.
+</p>
+
+<button class="home-btn" onclick="location.reload()">
+KEMBALI KE FORM
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let currentPage = 1;
+
+function showPage(page){
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.remove('active');
+});
+document.getElementById('page'+page).classList.add('active');
+currentPage = page;
+}
+
+function prevPage(page){
+showPage(page);
+}
+
+document.querySelectorAll('#page1 input, #page1 textarea').forEach(input=>{
+input.addEventListener('input', validatePage1);
+});
+
+document.querySelectorAll('input[name="jk"]').forEach(radio=>{
+radio.addEventListener('change', validatePage1);
+});
+
+function validatePage1(){
+
+let nama = document.getElementById('nama').value.trim();
+let jk = document.querySelector('input[name="jk"]:checked');
+let tempat = document.getElementById('tempat').value.trim();
+let tanggal = document.getElementById('tanggal').value;
+let umur = document.getElementById('umur').value;
+let wa = document.getElementById('wa').value;
+let email = document.getElementById('email').value;
+let alamat = document.getElementById('alamat').value.trim();
+let kota = document.getElementById('kota').value.trim();
+let ktp = document.getElementById('ktp').value;
+
+document.getElementById('next1').disabled =
+!(nama && jk && tempat && tanggal && umur && wa && email && alamat && kota && ktp);
+
+}
+
+document.getElementById('next1').addEventListener('click',()=>{
+showPage(2);
+});
+
+document.querySelectorAll('#category,#size').forEach(input=>{
+input.addEventListener('change', validatePage2);
+});
+
+function validatePage2(){
+
+let category = document.getElementById('category').value;
+let size = document.getElementById('size').value;
+
+document.getElementById('next2').disabled =
+!(category && size);
+
+}
+
+document.getElementById('next2').addEventListener('click',()=>{
+showPage(3);
+});
+
+document.getElementById('bukti').addEventListener('change', validatePage3);
+document.getElementById('setuju').addEventListener('change', validatePage3);
+
+function validatePage3(){
+
+let bukti = document.getElementById('bukti').value;
+let setuju = document.getElementById('setuju').checked;
+
+document.getElementById('daftarBtn').disabled =
+!(bukti && setuju);
+
+}
+
+document.getElementById('daftarBtn').addEventListener('click',()=>{
+
+let summary = `
+<b>Nama:</b> ${document.getElementById('nama').value}<br>
+<b>Jenis Kelamin:</b> ${document.querySelector('input[name="jk"]:checked').value}<br>
+<b>Tempat Lahir:</b> ${document.getElementById('tempat').value}<br>
+<b>Tanggal Lahir:</b> ${document.getElementById('tanggal').value}<br>
+<b>Umur:</b> ${document.getElementById('umur').value}<br>
+<b>WhatsApp:</b> ${document.getElementById('wa').value}<br>
+<b>Email:</b> ${document.getElementById('email').value}<br>
+<b>Alamat:</b> ${document.getElementById('alamat').value}<br>
+<b>Kota:</b> ${document.getElementById('kota').value}<br>
+<b>Category:</b> ${document.getElementById('category').value}<br>
+<b>Size Jersey:</b> ${document.getElementById('size').value}<br>
+<b>Riwayat Event:</b> ${document.getElementById('event').value || '-'}<br>
+<b>Komunitas:</b> ${document.getElementById('komunitas').value || '-'}<br>
+`;
+
+document.getElementById('summary').innerHTML = summary;
+
+showPage(4);
+
+});
+
+function goHome(){
+showPage(1);
+}
+
+let time = 600;
+
+let timer = setInterval(()=>{
+
+let minutes = Math.floor(time / 60);
+let seconds = time % 60;
+
+seconds = seconds < 10 ? '0'+seconds : seconds;
+
+document.getElementById('timer').innerHTML =
+minutes + ':' + seconds;
+
+time--;
+
+if(time < 0){
+
+clearInterval(timer);
+
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.remove('active');
+});
+
+document.getElementById('failedPage').classList.add('active');
+
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>
